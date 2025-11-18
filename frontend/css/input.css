@@ -1,0 +1,9 @@
+/* 1. Camada Base (Resets e Fontes) */
+@tailwind base;
+
+/* 2. Importa o CSS Customizado com as diretivas @layer components e @layer utilities */
+@import "style.css";
+
+/* 3. Camadas Components e Utilities do Tailwind (Geração de classes) */
+@tailwind components;
+@tailwind utilities;

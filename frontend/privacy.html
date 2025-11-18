@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Política de Privacidade - Ferro e Forma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        // tailwind.config.js
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  // Configura a varredura para todos os arquivos HTML, JS e PHP nas pastas frontend e admin
+  content: [
+    "./frontend/**/*.{html,js}", 
+    "./frontend/css/*.css", // Inclui o seu style.css para o PostCSS processar
+    "./*.{html,js,php}",
+  ],
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#d46c11",
+        "background-light": "#f8f7f6",
+        "background-dark": "#1a1a1a",
+      },
+      fontFamily: {
+        "display": ["Manrope"]
+      },
+      borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+    },
+  },
+  plugins: [
+    require('@tailwindcss/forms'), // Adiciona plugins que você usava no CDN
+    require('@tailwindcss/container-queries'),
+  ],
+}
+    </script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#221810] dark:text-[#f8f7f6]">
+    <div id="cart-notification" class="fixed bottom-4 right-4 p-4 bg-green-500 text-white rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300"></div>
+
+    <!-- MODAL GLOBAL -->
+    <div id="global-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100] hidden">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl max-w-sm w-full relative">
+            <button id="modal-close" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <h3 class="text-xl font-bold mb-4 dark:text-white">Aviso</h3>
+            <p id="modal-message" class="mb-6"></p>
+            <button id="modal-button" class="bg-primary text-white px-4 py-2 rounded-lg font-semibold hover:bg-orange-700 transition w-full">Fechar</button>
+        </div>
+    </div>
+    <!-- FIM MODAL GLOBAL -->
+
+    <header class="wood-texture bg-cover bg-center" style="background-image: url('images/wood-texture.jpg');">
+        <div class="bg-black/10 dark:bg-black/30">
+            <div class="container mx-auto flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-3xl">chair</span>
+                    <h1 class="text-xl font-bold text-white">Ferro e Forma</h1>
+                </div>
+                <nav class="hidden items-center gap-6 md:flex">
+                    <a class="text-sm font-medium text-white transition-colors hover:text-primary" href="index.html">Home</a>
+                    <a class="text-sm font-medium text-white transition-colors hover:text-primary" href="index.html#novidades">Novidades</a>
+                    <a class="text-sm font-medium text-white transition-colors hover:text-primary" href="contact.html">Contato</a>
+                    <a class="text-sm font-medium text-white transition-colors hover:text-primary" href="products.html">Produtos</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle" class="relative rounded-lg bg-white/20 p-2 text-white transition-colors hover:bg-white/30">
+                        <span class="material-symbols-outlined" id="theme-toggle-icon">dark_mode</span>
+                    </button>
+                    <div id="nav-auth" class="flex items-center gap-4">
+                        <a id="login-link" href="login.html" class="flex items-center gap-2 rounded-lg bg-white/20 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/30">
+                            <span class="material-symbols-outlined">login</span>
+                            <span class="hidden sm:inline">Login</span>
+                        </a>
+                        <a id="register-link" href="register.html" class="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-orange-700">
+                             <span class="hidden sm:inline">Cadastro</span>
+                        </a>
+                    </div>
+                    <div id="nav-user" class="hidden items-center gap-4">
+                        <span id="user-name" class="text-sm font-medium text-white"></span>
+                        <button id="logout-button" class="flex items-center gap-2 rounded-lg bg-white/20 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/30">
+                            <span class="material-symbols-outlined">logout</span>
+                            <span class="hidden sm:inline">Sair</span>
+                        </button>
+                    </div>
+                    <a id="cart-link" class="relative rounded-lg bg-white/20 p-2 text-white transition-colors hover:bg-white/30" href="cart.html">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto flex-1 px-4 py-10 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-[#221810] dark:text-[#f8f7f6] mb-8">Política de Privacidade</h2>
+        
+        <div class="max-w-4xl mx-auto text-[#221810]/80 dark:text-[#f8f7f6]/80 space-y-6">
+            <p>A sua privacidade é importante para nós. É política da Ferro e Forma respeitar a sua privacidade em relação a qualquer informação sua que possamos coletar em nosso site e outros sites que possuímos e operamos. Esta política é efetiva a partir de 12 de novembro de 2025.</p>
+
+            <h3 class="text-xl font-bold text-[#221810] dark:text-[#f8f7f6] pt-4">1. Informações que Coletamos</h3>
+            <p>Solicitamos informações pessoais apenas quando realmente precisamos delas para lhe fornecer um serviço. Fazemo-lo por meios justos e legais, com o seu conhecimento e consentimento. As informações coletadas incluem:</p>
+            <ul class="list-disc list-inside space-y-2 ml-4">
+                <li>Nome e Sobrenome;</li>
+                <li>Endereço de e-mail;</li>
+                <li>Endereço de entrega;</li>
+                <li>Detalhes de pagamento (não armazenamos dados completos de cartão de crédito);</li>
+            </ul>
+
+            <h3 class="text-xl font-bold text-[#221810] dark:text-[#f8f7f6] pt-4">2. Uso das Informações</h3>
+            <p>As informações coletadas são usadas exclusivamente para:</p>
+            <ul class="list-disc list-inside space-y-2 ml-4">
+                <li>Processar pedidos e concluir transações;</li>
+                <li>Melhorar a experiência de navegação e atendimento ao cliente;</li>
+                <li>Enviar newsletters e promoções (com consentimento explícito);</li>
+                <li>Cumprir obrigações legais e regulatórias.</li>
+            </ul>
+
+            <h3 class="text-xl font-bold text-[#221810] dark:text-[#f8f7f6] pt-4">3. Compartilhamento de Dados</h3>
+            <p>Não compartilhamos informações de identificação pessoal publicamente ou com terceiros, exceto quando exigido por lei ou para fornecer os serviços solicitados (por exemplo, com transportadoras para fins de entrega).</p>
+
+            <h3 class="text-xl font-bold text-[#221810] dark:text-[#f8f7f6] pt-4">4. Seus Direitos</h3>
+            <p>Você tem o direito de ser informado sobre como seus dados são coletados e utilizados. Você também pode solicitar o acesso, a correção ou a exclusão dos seus dados pessoais a qualquer momento, entrando em contato conosco.</p>
+
+            <p class="text-sm text-[#221810]/70 dark:text-[#f8f7f6]/70 italic pt-4">Esta política pode ser atualizada periodicamente. Recomendamos que o usuário revise esta página para quaisquer alterações.</p>
+        </div>
+    </main>
+
+    <footer class="wood-texture bg-cover bg-center text-white" style="background-image: url('images/wood-texture.jpg');">
+        <div class="bg-black/40">
+            <div class="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-3xl">chair</span>
+                            <h4 class="text-xl font-bold">Ferro e Forma</h4>
+                        </div>
+                        <p class="mt-4 text-sm text-white/80">Móveis industriais elegantes e modernos, feitos com qualidade e design único.</p>
+                    </div>
+                    <div>
+                        <h4 class="mb-4 text-lg font-bold">Links Rápidos</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a class="text-white/80 transition-colors hover:text-primary" href="index.html">Home</a></li>
+                            <li><a class="text-white/80 transition-colors hover:text-primary" href="products.html">Produtos</a></li>
+                            <li><a class="text-white/80 transition-colors hover:text-primary" href="contact.html">Contato</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="mb-4 text-lg font-bold">Atendimento</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a class="text-white/80 transition-colors hover:text-primary" href="contact.html">Fale Conosco</a></li>
+                            <li><a class="text-white/80 transition-colors hover:text-primary" href="faq.html">Perguntas Frequentes</a></li>
+                            <li><a class="text-white/80 transition-colors hover:text-primary" href="privacy.html">Política de Privacidade</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="mb-4 text-lg font-bold">Nos Acompanhe</h4>
+                        <p class="text-sm text-white/80">Siga-nos nas redes sociais para inspirações e novidades.</p>
+                        <div class="mt-4 flex gap-4">
+                            
+                            <a href="#" aria-label="Facebook" class="text-white/80 transition-colors hover:text-primary">
+                                <img src="images/facebook.png" alt="Facebook" class="w-6 h-6" style="filter: invert(1); display: block;" />
+                            </a>
+                            
+                            <a href="#" aria-label="Instagram" class="text-white/80 transition-colors hover:text-primary">
+                                <img src="images/instagram.png" alt="Instagram" class="w-6 h-6" style="filter: invert(1); display: block;" />
+                            </a>
+                            
+                            <a href="#" aria-label="Pinterest" class="text-white/80 transition-colors hover:text-primary">
+                                <img src="images/pinterest.png" alt="Pinterest" class="w-6 h-6" style="filter: invert(1); display: block;" />
+                            </a>
+                            
+                            <a href="#" aria-label="WhatsApp" class="text-white/80 transition-colors hover:text-primary">
+                                <img src="images/whatsapp.png" alt="WhatsApp" class="w-6 h-6" style="filter: invert(1); display: block;" />
+                            </a>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 border-t border-white/20 pt-8 text-center text-sm text-white/60">
+                    &copy; 2025 Ferro e Forma | Todos os direitos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

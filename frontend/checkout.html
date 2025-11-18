@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Finalizar Compra e Pagamento - Ferro e Forma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      // tailwind.config.js
+      /** @type {import('tailwindcss').Config} */
+      module.exports = {
+        // Configura a varredura para todos os arquivos HTML, JS e PHP nas pastas frontend e admin
+        content: [
+          "./frontend/**/*.{html,js}",
+          "./frontend/css/*.css", // Inclui o seu style.css para o PostCSS processar
+          "./*.{html,js,php}",
+        ],
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#d46c11",
+              "background-light": "#f8f7f6",
+              "background-dark": "#1a1a1a",
+            },
+            fontFamily: {
+              display: ["Manrope"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+        plugins: [
+          require("@tailwindcss/forms"), // Adiciona plugins que você usava no CDN
+          require("@tailwindcss/container-queries"),
+        ],
+      };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+</html>
